@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامجي التدريبي — BLACK GYM 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #101010;
+      --bg-card: #171717;
+      --bg-elevated: #1f1f1f;
+      --bg-input: #141414;
+      --gold: #C6A45B;
+      --gold-bright: #dfb968;
+      --gold-soft: rgba(198, 164, 91, 0.12);
+      --gold-border: rgba(198, 164, 91, 0.34);
+      --white: #FFFFFF;
+      --text-muted: #b3b3b3;
+      --text-subtle: #808080;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --success: #34c77b;
+      --danger: #e05a5a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--white);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 88% 4%, rgba(198, 164, 91, 0.09), transparent 40%),
+        radial-gradient(circle at 10% 88%, rgba(198, 164, 91, 0.05), transparent 45%);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(145deg, #181818 0%, #111111 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-mark {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #101010;
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gym-name {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .gym-name span {
+      color: var(--gold);
+    }
+
+    .panel-subtitle {
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .coach-badge {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.85rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Empty / Invalid State */
+    .empty-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .empty-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 20px;
+      line-height: 1.75;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: #1fa855;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      padding: 13px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: filter var(--transition), transform var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Athlete Profile Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .profile-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-item {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.gold {
+      color: var(--gold-bright);
+    }
+
+    .injury-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(224, 90, 90, 0.12);
+      border: 1px solid rgba(224, 90, 90, 0.38);
+      color: #ffb0b0;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Day Tabs */
+    .days-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .day-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      transition: all var(--transition);
+    }
+
+    .day-tab:hover {
+      border-color: var(--gold-border);
+      color: var(--white);
+    }
+
+    .day-tab.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold);
+      color: #101010;
+    }
+
+    .day-tab-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    /* Workout Day Table Card */
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .day-card-head {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid rgba(198, 164, 91, 0.25);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .day-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .day-progress {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-table-header {
+      display: grid;
+      grid-template-columns: 70px 2.1fr 1.2fr 1.7fr 150px;
+      gap: 12px;
+      padding: 11px 18px;
+      background: #141414;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .ex-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ex-row {
+      display: grid;
+      grid-template-columns: 70px 2.1fr 1.2fr 1.7fr 150px;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background var(--transition);
+    }
+
+    .ex-row:last-child {
+      border-bottom: none;
+    }
+
+    .ex-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .ex-row.done {
+      background: rgba(52, 199, 123, 0.06);
+    }
+
+    .done-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .done-btn:hover {
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    .done-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #101010;
+    }
+
+    .ex-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .ex-row.done .ex-name {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    .ex-num {
+      color: var(--gold);
+      font-size: 0.82rem;
+      margin-left: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-sets {
+      display: inline-block;
+      background: var(--bg-input);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: center;
+      width: fit-content;
+    }
+
+    .ex-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4e4e4;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .yt-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+    }
+
+    /* Coach Bio & Nutrition Note */
+    .bio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .bio-title {
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bio-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 18px;
+      margin-bottom: 14px;
+    }
+
+    .bio-list li {
+      font-size: 0.88rem;
+      color: #dedede;
+      position: relative;
+      padding-right: 16px;
+    }
+
+    .bio-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 800;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    .nutrition-note {
+      background: rgba(198, 164, 91, 0.08);
+      border: 1px solid rgba(198, 164, 91, 0.28);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      color: #e8d5a7;
+      font-size: 0.88rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.82rem;
+      font-weight: 300;
+    }
+
+    .mobile-label {
+      display: none;
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 780px) {
+      .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ex-table-header {
+        display: none;
+      }
+
+      .ex-row {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 14px 15px;
+      }
+
+      .mobile-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .mobile-label {
+        display: inline;
+      }
+
+      .bio-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-mark" aria-label="شعار BLACK GYM 1">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="58" height="58" rx="12" stroke="#C6A45B" stroke-width="1.6" />
+              <path d="M14 20H24.5C28.2 20 30.5 22 30.5 25C30.5 27.3 29.1 29 27.1 29.6C29.6 30.2 31.2 32.1 31.2 34.8C31.2 38.2 28.6 40.4 24.4 40.4H14V20ZM18.4 28.1H23.8C25.5 28.1 26.5 27.2 26.5 25.6C26.5 24.1 25.5 23.3 23.6 23.3H18.4V28.1ZM18.4 37.1H24.1C26.1 37.1 27.1 36.1 27.1 34.4C27.1 32.7 26 31.6 23.9 31.6H18.4V37.1Z" fill="#FFFFFF" />
+              <path d="M44.5 29.8H51.5V39.8C49.6 40.5 47.2 40.9 44.6 40.9C38.4 40.9 34.2 36.7 34.2 30.4C34.2 24.1 38.5 19.8 44.9 19.8C47.7 19.8 50.1 20.6 51.8 22L49.2 25.2C48 24.2 46.5 23.6 44.8 23.6C41.1 23.6 38.6 26.3 38.6 30.4C38.6 34.5 41.1 37.1 44.9 37.1C46.1 37.1 47.1 36.9 47.8 36.5V33.3H44.5V29.8Z" fill="#C6A45B" />
+              <text x="32" y="52.5" text-anchor="middle" fill="#C6A45B" font-family="Cairo, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4">BG1</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="gym-name">BLACK <span>GYM 1</span></h1>
+            <p class="panel-subtitle">برنامجي التدريبي المخصص</p>
+          </div>
+        </div>
+        <div class="coach-badge">إشراف: كابتن حمزة</div>
+      </div>
+    </header>
+
+    <main id="appRoot"></main>
+
+    <section class="bio-card">
+      <h2 class="bio-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6A45B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="6"/>
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+        </svg>
+        إشراف وإعداد: كابتن حمزة
+      </h2>
+      <ul class="bio-list">
+        <li>مدرب كمال أجسام حائز على شهادة تدريبية معتمدة.</li>
+        <li>مشارك في 17 بطولة كمال أجسام.</li>
+        <li>بطل بطولة NBC بوزن 70.</li>
+        <li>بطل بطولة العراق بالمركز الأول.</li>
+        <li>بطل بطولة الفرات الأوسط أربع مرات بالمركز الأول.</li>
+        <li>بطل بطولة محافظة الديوانية خمس مرات بالمركز الأول.</li>
+        <li>مدرب لمئات اللاعبين ومشرف على أغلب الصالات الرياضية في مركز الديوانية.</li>
+      </ul>
+      <div class="nutrition-note">
+        يعتمد هذا الكورس على الأداء والالتزام داخل الصالة، وفي حال رغبتك في إسناده بخطة تغذية منفصلة، يوفر الكابتن برامج غذائية مخصصة تُبنى بحسب هدفك.
+      </div>
+    </section>
+
+    <footer class="footer">اعداد كرار مجيد</footer>
+  </div>
+
+  <script>
+    (function () {
+      const COACH_WHATSAPP = "9647800550736";
+      const root = document.getElementById("appRoot");
+      let activeDayIdx = 0;
+      const doneState = {};
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function decodePayload(encoded) {
+        try {
+          let base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+          while (base64.length % 4) {
+            base64 += "=";
+          }
+          const binary = atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const json = new TextDecoder().decode(bytes);
+          const data = JSON.parse(json);
+          if (!data || !data.p || !Array.isArray(data.d) || data.d.length === 0) {
+            return null;
+          }
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getEnglishYoutubeQuery(name) {
+        const text = (name || "").trim();
+        if (!text) return "gym exercise proper form";
+        if (/^[a-zA-Z0-9\s\-+()]+$/.test(text)) {
+          return text + " exercise proper form";
+        }
+
+        const dictionary = [
+          [/بنش\s*بر[سي]س?\s*(مستوي|فلات|عادي)?\s*بار|صدر\s*مستوي\s*بار|تخت\s*مستوي\s*بار/i, "barbell flat bench press form"],
+          [/بنش\s*بر[سي]س?\s*(مستوي|فلات|عادي)?\s*دمبل|صدر\s*مستوي\s*دمبل|تخت\s*مستوي\s*دمبل/i, "flat dumbbell bench press form"],
+          [/بنش\s*بر[سي]س?\s*مائل\s*بار|صدر\s*(عالي|علوي|مائل)\s*بار|تخت\s*عالي\s*بار/i, "incline barbell bench press form"],
+          [/بنش\s*بر[سي]س?\s*مائل\s*دمبل|صدر\s*(عالي|علوي|مائل)\s*دمبل|تخت\s*عالي\s*دمبل/i, "incline dumbbell bench press form"],
+          [/صدر\s*سفلي|بنش\s*مائل\s*سفلي|تخت\s*سفلي/i, "decline bench press form"],
+          [/تفتيح\s*(صدر)?\s*(كيبل|كابل|فراشة)|فراشة\s*صدر|كيبل\s*كروس/i, "cable chest fly exercise form"],
+          [/تفتيح\s*(صدر)?\s*دمبل/i, "dumbbell chest fly form"],
+          [/بنش\s*جهاز|صدر\s*جهاز|شيست\s*برس/i, "chest press machine form"],
+          [/غطس|ديبس|متوازي/i, "chest dips exercise form"],
+          [/شناو|ضغط\s*أرضي|بوش\s*أب/i, "push ups proper form"],
+          [/سحب\s*عالي\s*(أمامي|امامي|واسع|ضيق)?|لات\s*بول/i, "lat pulldown exercise form"],
+          [/سحب\s*(أرضي|ارضي|كيبل\s*جالس)/i, "seated cable row exercise form"],
+          [/تجديف\s*بار|منشار\s*بار|رو\s*بار/i, "bent over barbell row form"],
+          [/سحب\s*دمبل\s*(تك|واحد|ذراع|مفرد)|منشار\s*دمبل/i, "one arm dumbbell row form"],
+          [/تي\s*بار|T-Bar/i, "t bar row exercise form"],
+          [/بول\s*(أوفر|اوفر)/i, "cable straight arm pulldown form"],
+          [/عقلة|سحب\s*جسم/i, "pull ups exercise form"],
+          [/قطنية|باك\s*اكستنشن|فرط\s*تمدد/i, "back extension hyperextension form"],
+          [/ديدلفت\s*روماني/i, "romanian deadlift exercise form"],
+          [/ديدلفت|رفعة\s*ميتة/i, "deadlift exercise proper form"],
+          [/ضغط\s*كتف\s*(دمبل|دمبلز)|ارنولد/i, "seated dumbbell shoulder press form"],
+          [/ضغط\s*كتف\s*(بار|سميث|أمامي|امامي)|شولدر\s*برس/i, "overhead barbell shoulder press form"],
+          [/رفرفة\s*جانبي|نشر\s*جانبي/i, "dumbbell lateral raise form"],
+          [/رفرفة\s*أمامي|رفرفة\s*امامي|نشر\s*أمامي/i, "dumbbell front raise form"],
+          [/كتف\s*خلفي|فراشة\s*عكسي|نشر\s*خلفي/i, "rear delt reverse fly form"],
+          [/فيس\s*بول/i, "face pull cable exercise form"],
+          [/شراغز|ترابيس|مثلثات/i, "dumbbell shrugs trapezius form"],
+          [/سكوات\s*هاك|هاك\s*سكوات/i, "hack squat machine form"],
+          [/سكوات\s*سميث/i, "smith machine squat form"],
+          [/سكوات|قرفصاء/i, "barbell back squat proper form"],
+          [/دفع\s*رجل|ليج\s*برس|Leg\s*Press/i, "leg press machine proper form"],
+          [/رفرفة\s*(رجل|أرجل)?\s*أمامي|رجل\s*أمامي|امتداد\s*أرجل/i, "leg extension machine form"],
+          [/ثني\s*(رجل|أرجل)?\s*خلفي|رجل\s*خلفي|همسترنغ/i, "lying leg curl machine form"],
+          [/لانجز|طعن/i, "walking dumbbell lunges form"],
+          [/هيب\s*ثراست|دفع\s*حوض/i, "barbell hip thrust form"],
+          [/بطات|سمانة/i, "standing calf raise exercise form"],
+          [/باي\s*(بار|زقزاق|مستقيم)/i, "barbell bicep curl proper form"],
+          [/باي\s*هامر|مطرقة/i, "hammer curl dumbbell form"],
+          [/باي\s*(دمبل|تبادل|مائل)/i, "alternating dumbbell bicep curl form"],
+          [/لاري\s*سكوت|بريتشر/i, "preacher curl exercise form"],
+          [/باي\s*كيبل/i, "cable bicep curl form"],
+          [/تراي\s*(حبل|كيبل|بوش)/i, "tricep cable rope pushdown form"],
+          [/تراي\s*فرنسي|زقزاق/i, "ez bar skull crusher tricep form"],
+          [/تراي\s*(خلف\s*الرأس|دمبل)/i, "overhead dumbbell tricep extension form"],
+          [/كيك\s*باك/i, "tricep dumbbell kickback form"],
+          [/رفع\s*(أرجل|ارجل)|معدة|بطن|كرانش|بلانك/i, "hanging leg raise abs crunch form"],
+          [/سواعد/i, "forearm wrist curl exercise form"]
+        ];
+
+        for (let i = 0; i < dictionary.length; i++) {
+          if (dictionary[i][0].test(text)) {
+            return dictionary[i][1];
+          }
+        }
+
+        const wordMap = {
+          "صدر": "chest",
+          "ظهر": "back",
+          "كتف": "shoulder",
+          "أكتاف": "shoulder",
+          "رجل": "leg",
+          "أرجل": "legs",
+          "باي": "bicep",
+          "تراي": "tricep",
+          "معدة": "abs",
+          "بطن": "abs",
+          "دمبل": "dumbbell",
+          "دمبلز": "dumbbell",
+          "بار": "barbell",
+          "كيبل": "cable",
+          "جهاز": "machine",
+          "سميث": "smith machine",
+          "مائل": "incline",
+          "مستوي": "flat",
+          "سفلي": "decline",
+          "عالي": "high",
+          "خلفي": "rear",
+          "أمامي": "front",
+          "جانبي": "lateral",
+          "ضغط": "press",
+          "سحب": "pulldown",
+          "رفرفة": "raise",
+          "تفتيح": "fly"
+        };
+
+        const words = text.split(/\s+/);
+        const mapped = [];
+        words.forEach(function (w) {
+          if (wordMap[w] && mapped.indexOf(wordMap[w]) === -1) {
+            mapped.push(wordMap[w]);
+          }
+        });
+
+        if (mapped.length > 0) {
+          return mapped.join(" ") + " exercise form";
+        }
+        return text + " exercise form";
+      }
+
+      function renderEmptyState() {
+        root.innerHTML = `
+          <div class="empty-card">
+            <div class="empty-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <h2 class="empty-title">لم يتم العثور على بيانات كورس صالحة في الرابط</h2>
+            <p class="empty-desc">
+              يرجى فتح الرابط الكامل الذي أرسله لك كابتن حمزة عبر واتساب أو مسح رمز الباركود (QR) الخاص بك لعرض جدول التمارين المخصص.
+            </p>
+            <a class="btn-whatsapp" href="https://wa.me/${COACH_WHATSAPP}" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              تواصل مع كابتن حمزة على واتساب
+            </a>
+          </div>
+        `;
+      }
+
+      function renderCourse(course) {
+        const p = course.p || {};
+        const days = course.d || [];
+        if (activeDayIdx >= days.length) activeDayIdx = 0;
+
+        const currentDay = days[activeDayIdx];
+        const exercises = (currentDay && Array.isArray(currentDay.e)) ? currentDay.e : [];
+        let doneCount = 0;
+        exercises.forEach(function (_, idx) {
+          if (doneState[activeDayIdx + "_" + idx]) doneCount++;
+        });
+
+        const hasInjury = p.in && !/^(لا|لا يوجد|ماكو|سليم|-)$/i.test(p.in.trim());
+
+        const tabsHtml = days.map(function (day, idx) {
+          const dayTitle = escapeHtml(day.t || ("اليوم " + (idx + 1)));
+          const focus = day.f ? escapeHtml(day.f) : "تمارين اليوم";
+          return `
+            <button type="button" class="day-tab ${idx === activeDayIdx ? "active" : ""}" data-day-idx="${idx}">
+              <span>${dayTitle}</span>
+              <span class="day-tab-sub">${focus}</span>
+            </button>
+          `;
+        }).join("");
+
+        const rowsHtml = exercises.map(function (ex, eIdx) {
+          const key = activeDayIdx + "_" + eIdx;
+          const isDone = !!doneState[key];
+          const ytQuery = getEnglishYoutubeQuery(ex.n);
+          const ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ytQuery);
+
+          return `
+            <div class="ex-row ${isDone ? "done" : ""}">
+              <div>
+                <button type="button" class="done-btn ${isDone ? "checked" : ""}" data-ex-idx="${eIdx}">
+                  ${isDone ? "✓ تم" : "تم"}
+                </button>
+              </div>
+              <div class="ex-name">
+                <span class="ex-num">${eIdx + 1}.</span>${escapeHtml(ex.n)}
+              </div>
+              <div>
+                <span class="mobile-label">المجموعات × التكرارات:</span>
+                <span class="ex-sets">${escapeHtml(ex.s || "—")}</span>
+              </div>
+              <div class="ex-note">
+                <span class="mobile-label">ملاحظة الكابتن:</span>
+                ${escapeHtml(ex.m || "—")}
+              </div>
+              <div>
+                <a class="yt-btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  شرح الحركة (YouTube)
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        root.innerHTML = `
+          <section class="card">
+            <div class="profile-head">
+              <div>
+                <span class="profile-kicker">ملف اللاعب</span>
+                <h2 class="profile-name">${escapeHtml(p.n || "لاعب BLACK GYM 1")}</h2>
+              </div>
+            </div>
+            <div class="profile-grid">
+              <div class="stat-item">
+                <div class="stat-label">الهدف الأساسي</div>
+                <div class="stat-value gold">${escapeHtml(p.g || "—")}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">العمر</div>
+                <div class="stat-value">${p.a ? escapeHtml(p.a) + " سنة" : "—"}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">الوزن / الطول</div>
+                <div class="stat-value">${escapeHtml(p.w || "—")} كغم / ${escapeHtml(p.h || "—")} سم</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">مدة التمرين</div>
+                <div class="stat-value">${p.mo ? escapeHtml(p.mo) + " شهر" : "—"}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">المستوى</div>
+                <div class="stat-value">${escapeHtml(p.ex || "—")}</div>
+              </div>
+              <div class="stat-item" style="grid-column: span 3;">
+                <div class="stat-label">تفضيل الأداء</div>
+                <div class="stat-value">${escapeHtml(p.eq || "—")}</div>
+              </div>
+            </div>
+            ${hasInjury ? `
+              <div class="injury-banner">
+                <strong>تنبيه الإصابات:</strong>
+                <span>${escapeHtml(p.in)}</span>
+              </div>
+            ` : ""}
+          </section>
+
+          <nav class="days-tabs" aria-label="أيام التمرين">
+            ${tabsHtml}
+          </nav>
+
+          <section class="day-card">
+            <div class="day-card-head">
+              <div class="day-card-title">
+                ${escapeHtml(currentDay.t || ("اليوم " + (activeDayIdx + 1)))}${currentDay.f ? " — " + escapeHtml(currentDay.f) : ""}
+              </div>
+              <div class="day-progress">المُنجز في الحصة: ${doneCount} / ${exercises.length}</div>
+            </div>
+
+            <div class="ex-table-header">
+              <div>الإنجاز</div>
+              <div>التمرين</div>
+              <div>المجموعات × التكرارات</div>
+              <div>ملاحظة الكابتن</div>
+              <div>فيديو التمرين</div>
+            </div>
+
+            <div class="ex-list">
+              ${rowsHtml || '<div style="padding: 20px; text-align: center; color: #808080;">لا توجد تمارين مسجلة لهذا اليوم.</div>'}
+            </div>
+          </section>
+        `;
+
+        root.querySelectorAll(".day-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeDayIdx = Number(btn.getAttribute("data-day-idx"));
+            renderCourse(course);
+          });
+        });
+
+        root.querySelectorAll(".done-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const eIdx = btn.getAttribute("data-ex-idx");
+            const key = activeDayIdx + "_" + eIdx;
+            doneState[key] = !doneState[key];
+            renderCourse(course);
+          });
+        });
+      }
+
+      function initFromHash() {
+        const hash = window.location.hash || "";
+        if (!hash.startsWith("#c=") || hash.length <= 3) {
+          renderEmptyState();
+          return;
+        }
+        const decoded = decodePayload(hash.slice(3));
+        if (!decoded) {
+          renderEmptyState();
+          return;
+        }
+        renderCourse(decoded);
+      }
+
+      window.addEventListener("hashchange", initFromHash);
+      initFromHash();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "BLACK GYM 1 | لوحة المدرب — كابتن حمزة",
+  "description": "لوحة المدرب لإعداد الكورسات التدريبية المخصصة في صالة BLACK GYM 1 بإشراف كابتن حمزة، مع تحليل بيانات اللاعبين وإنشاء رابط تفاعلي وQR وتصدير صورة عالية الدقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
