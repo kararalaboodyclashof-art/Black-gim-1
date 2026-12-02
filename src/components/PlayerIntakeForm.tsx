@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Copy, Download, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, Copy, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface PlayerIntakeFormProps {
+  isCoachPreview?: boolean;
   onBackToCoach?: () => void;
 }
 
 const COACH_WHATSAPP = '9647800550736';
 
-export const PlayerIntakeForm: React.FC<PlayerIntakeFormProps> = ({ onBackToCoach }) => {
+export const PlayerIntakeForm: React.FC<PlayerIntakeFormProps> = ({
+  isCoachPreview = false,
+  onBackToCoach,
+}) => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [age, setAge] = useState('');
@@ -183,23 +187,18 @@ export const PlayerIntakeForm: React.FC<PlayerIntakeFormProps> = ({ onBackToCoac
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <a
-                href="/assessment.html"
-                download="BLACK_GYM_1_assessment.html"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] bg-[rgba(198,164,91,0.12)] border border-[rgba(198,164,91,0.34)] text-xs font-bold text-[#dfb968] hover:bg-[rgba(198,164,91,0.22)] transition-colors whitespace-nowrap"
-              >
-                <Download className="w-3.5 h-3.5" />
-                تحميل ملف HTML مستقل
-              </a>
-              {onBackToCoach && (
+            <div className="flex items-center gap-2.5">
+              <div className="bg-[rgba(198,164,91,0.12)] border border-[rgba(198,164,91,0.34)] rounded-full px-4 py-1.5 text-sm text-[#dfb968] font-bold whitespace-nowrap">
+                إشراف: كابتن حمزة
+              </div>
+              {isCoachPreview && onBackToCoach && (
                 <button
                   type="button"
                   onClick={onBackToCoach}
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] bg-[#1f1f1f] border border-[rgba(255,255,255,0.12)] text-xs font-semibold text-[#d4d4d4] hover:text-white hover:border-[#C6A45B] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-[#C6A45B]" />
-                  لوحة المدرب
+                  العودة للوحة المدرب
                 </button>
               )}
             </div>

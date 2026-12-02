@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   Check,
-  Download,
   Dumbbell,
   Link2Off,
   MessageCircle,
@@ -21,7 +20,7 @@ import { BrandLogo } from './BrandLogo';
 interface PlayerCourseViewProps {
   payload: CoursePayload | null;
   isPreview?: boolean;
-  onExitToCoach: () => void;
+  onExitToCoach?: () => void;
 }
 
 const COACH_WHATSAPP = '9647800550736';
@@ -89,23 +88,16 @@ export const PlayerCourseView: React.FC<PlayerCourseViewProps> = ({
                 إشراف: كابتن حمزة
               </div>
 
-              <a
-                href="/course.html"
-                download="BLACK_GYM_1_course.html"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] bg-[#1f1f1f] border border-[rgba(255,255,255,0.12)] text-xs font-semibold text-[#d4d4d4] hover:text-white hover:border-[#C6A45B] transition-colors whitespace-nowrap"
-              >
-                <Download className="w-3.5 h-3.5 text-[#C6A45B]" />
-                ملف الصفحة (HTML)
-              </a>
-
-              <button
-                type="button"
-                onClick={onExitToCoach}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#1f1f1f] border border-[rgba(255,255,255,0.12)] text-xs font-semibold text-[#d4d4d4] hover:text-white hover:border-[#C6A45B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <ArrowRight className="w-3.5 h-3.5 text-[#C6A45B]" />
-                {isPreview ? 'العودة للوحة المدرب' : 'لوحة المدرب'}
-              </button>
+              {isPreview && onExitToCoach && (
+                <button
+                  type="button"
+                  onClick={onExitToCoach}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#1f1f1f] border border-[rgba(255,255,255,0.12)] text-xs font-semibold text-[#d4d4d4] hover:text-white hover:border-[#C6A45B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-[#C6A45B]" />
+                  العودة للوحة المدرب
+                </button>
+              )}
             </div>
           </div>
         </header>

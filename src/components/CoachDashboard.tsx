@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   Image as ImageIcon,
+  Lock,
   MessageCircle,
   Plus,
   QrCode,
@@ -40,13 +41,26 @@ import { PrintSheet } from './PrintSheet';
 interface CoachDashboardProps {
   onPreviewCourse: (payload: CoursePayload, encodedKey: string) => void;
   onOpenIntakeForm: () => void;
+  onLockDashboard: () => void;
 }
 
 const DRAFT_STORAGE_KEY = 'bg1_coach_draft_v2';
+const DEFAULT_NETLIFY_URL = 'https://black-gym-1.netlify.app';
+
+function getDefaultBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host && host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('ais-dev-')) {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+  }
+  return DEFAULT_NETLIFY_URL;
+}
 
 export const CoachDashboard: React.FC<CoachDashboardProps> = ({
   onPreviewCourse,
   onOpenIntakeForm,
+  onLockDashboard,
 }) => {
   const [rawSummary, setRawSummary] = useState('');
   const [athlete, setAthlete] = useState<AthleteProfile>(EMPTY_ATHLETE);
@@ -55,12 +69,7 @@ export const CoachDashboard: React.FC<CoachDashboardProps> = ({
     Array.from({ length: 4 }, () => createEmptyDay(3))
   );
   const [selectedTemplate, setSelectedTemplate] = useState<string>('');
-  const [baseUrl, setBaseUrl] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return `${window.location.origin}${window.location.pathname}`;
-    }
-    return '';
-  });
+  const [baseUrl, setBaseUrl] = useState<string>(getDefaultBaseUrl);
 
   const [generatedUrl, setGeneratedUrl] = useState<string>('');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
@@ -298,9 +307,7 @@ export const CoachDashboard: React.FC<CoachDashboardProps> = ({
   } | null> => {
     if (!validateBeforeExport()) return null;
 
-    const cleanBase = (baseUrl.trim() || `${window.location.origin}${window.location.pathname}`).split(
-      '#'
-    )[0];
+    const cleanBase = (baseUrl.trim() || getDefaultBaseUrl()).split('#')[0];
     const payload = buildCoursePayload(athlete, days);
     const encoded = encodePayload(payload);
     const finalUrl = `${cleanBase}#c=${encoded}`;
@@ -473,6 +480,14 @@ export const CoachDashboard: React.FC<CoachDashboardProps> = ({
               <div className="bg-[rgba(198,164,91,0.12)] border border-[rgba(198,164,91,0.34)] rounded-full px-[15px] py-[7px] text-[0.85rem] text-[#dfb968] font-bold whitespace-nowrap">
                 إشراف: كابتن حمزة
               </div>
+              <button
+                type="button"
+                onClick={onLockDashboard}
+                className="inline-flex items-center gap-1.5 bg-[rgba(224,90,90,0.1)] border border-[rgba(224,90,90,0.32)] rounded-[10px] px-3 py-2 text-[0.82rem] text-[#ffb0b0] font-bold hover:bg-[rgba(224,90,90,0.2)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                قفل اللوحة
+              </button>
             </div>
           </div>
         </header>
@@ -1007,7 +1022,7 @@ export const CoachDashboard: React.FC<CoachDashboardProps> = ({
               dir="ltr"
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="مثال: https://blackgym1.netlify.app/course.html"
+              placeholder="https://black-gym-1.netlify.app"
               className={`${inputClass} text-left`}
             />
           </div>
